@@ -147,6 +147,7 @@ watch(showAllLines, checkOverflow)
 watch(refreshTrigger, async () => {
     try {
         departures.value = await getDepartures(props.station.id)
+        error.value = null
     } catch (e) {
         error.value = e.message
     } finally {
